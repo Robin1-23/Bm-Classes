@@ -11,7 +11,7 @@
 - Google Maps: https://maps.google.com/?cid=5853186131892736630
 - Batch size: 10–15 students maximum
 - Modes: Every crash course is hybrid (online + offline across Delhi NCR); 1-on-1 Science is online
-- Specialization: Physical, Organic & Inorganic Chemistry (Boards, JEE & NEET), Biology (NEET & Boards), Class 10 Science & Maths, 1-on-1 Science (Classes 9–12)
+- Specialization: Full all-subject batches — JEE Advanced (PCM), JEE Main (PCM), NEET (PCB), 12th Boards (PCMB), Class 10 & Class 9 All Subjects — plus focused Chemistry & Biology crash courses and 1-on-1 Science (Classes 9–12)
 - Free demo class: Available, with optional free 30-min diagnostic basics check
 
 ## Faculty
@@ -22,6 +22,12 @@
 
 ## Courses (2027 rolling intake)
 
+- JEE Advanced — All Subjects (PCM): Physics, Chemistry & Maths, Paper 1 & 2 mocks, hybrid
+- JEE Main — All Subjects (PCM): Physics, Chemistry & Maths, CBT mock series, hybrid
+- NEET — All Subjects (PCB): Physics, Chemistry & Biology, full OMR mocks, hybrid
+- 12th Boards — All Subjects (PCMB): CBSE & ICSE full coverage + 20 mock papers, hybrid
+- Class 10 — All Subjects: board mastery & early JEE/NEET foundation, online & offline
+- Class 9 — All Subjects: core concept foundation & weekly tests, online & offline
 - 12th Board 2027 Chemistry crash course (BM Sir): 35 hours + 20 mock papers, hybrid
 - 12th Board 2027 Biology crash course (Konika Ma'am): 35 hours + 20 mock papers, hybrid
 - JEE Main 2027 Chemistry crash course (BM Sir): 40 hours + 20 JEE Main mock papers, hybrid

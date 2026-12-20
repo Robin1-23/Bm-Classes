@@ -17,7 +17,7 @@ export default function ProgramsPage() {
         badgeText="Courses 2026–27"
         title="JEE, NEET & Board courses in Gurugram."
         soft="Short courses. Serious results."
-        subtitle="Crash courses for the 2027 boards, JEE Main and NEET, a rapid Class 10 course, and 1-on-1 Science. Online and offline."
+        subtitle="Full all-subject programs for JEE Advanced (PCM), JEE Main (PCM), NEET (PCB), 12th Boards (PCMB), Class 9 & 10 — plus focused crash courses and 1-on-1 Science."
         tint="bg-[#fdf4e6]"
         facts={[NEXT ? { label: 'next batch starts', value: NEXT.start.replace(/ \d{4}$/, '') } : { label: 'batches', value: 'Ongoing' }, { label: 'mock papers', value: 'Up to 20' }]}
         wide={{ label: 'Every course', value: 'Hybrid: join online or at a centre' }}

@@ -20,7 +20,7 @@ export const LOCAL_PAGES = {
       { label: 'JEE Main 2024', value: '100.00%ile' },
       { label: 'JEE Advanced', value: 'AIR 198' },
     ],
-    courseIds: ['jee-main-2027-chemistry', 'board-2027-chemistry', 'one-on-one-science'],
+    courseIds: ['jee-advanced-all-subjects', 'jee-main-all-subjects', 'jee-main-2027-chemistry'],
     faculty: ['Bighnaraj Mishra', 'Chumki'],
     intro: {
       heading: 'Looking for focused IIT JEE Chemistry coaching in Gurgaon?',
@@ -58,7 +58,7 @@ export const LOCAL_PAGES = {
       },
       {
         q: 'Does BM Classes teach full PCM or specialize in Chemistry for JEE?',
-        a: 'For JEE Main & Advanced we specialize in Chemistry (Physical, Organic & Inorganic) so students get deep mastery in the highest-scoring subject. We also offer Class 10 Science & Maths and 1-on-1 Science for Classes 9–12.',
+        a: 'Both! We offer full-subject PCM programs for JEE Main & Advanced (Physics, Chemistry & Maths) as well as dedicated JEE Chemistry crash courses led by BM Sir.',
       },
       {
         q: 'When does the next JEE Main 2027 Chemistry batch start?',
@@ -87,7 +87,7 @@ export const LOCAL_PAGES = {
       { label: 'NEET weightage covered', value: '75%' },
       { label: 'mock papers', value: '20' },
     ],
-    courseIds: ['neet-2027-chemistry', 'board-2027-biology', 'one-on-one-science'],
+    courseIds: ['neet-all-subjects', 'neet-2027-chemistry', 'board-12-all-pcmb'],
     faculty: ['Bighnaraj Mishra', 'Konika', 'Chumki'],
     intro: {
       heading: 'Why focus on Biology & Chemistry for NEET in Gurgaon?',
@@ -125,7 +125,7 @@ export const LOCAL_PAGES = {
       },
       {
         q: 'Do you cover NEET Physics as well?',
-        a: 'Our core NEET classroom batches specialize in Chemistry & Biology (75% of the NEET paper). For Classes 9–12 general Science, Chumki Ma’am also runs online 1-on-1 sessions.',
+        a: 'Yes! Our NEET All Subjects (PCB) batch covers Physics, Chemistry, and Biology in full — alongside specialized NEET Chemistry and Board Biology crash courses.',
       },
       {
         q: 'Is NEET coaching available online?',

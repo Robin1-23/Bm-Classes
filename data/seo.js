@@ -8,7 +8,7 @@ export const BUSINESS = {
   name: 'BM Classes',
   googleName: 'Chemistry By Bighnaraj Sir',
   description:
-    'Small-batch Chemistry, Biology, JEE Main/Advanced, NEET & Board coaching in Gurugram by ex-VMC Academic Head & ex-FIITJEE faculty. Batches of 10–15.',
+    'Small-batch JEE Main & Advanced (PCM), NEET (PCB), 12th Boards (PCMB) & Class 9–10 coaching in Gurugram by ex-VMC Academic Head & ex-FIITJEE faculty. 10–15 per batch.',
   phone: '+919899818241',
   street: 'Flat no 303, Ayyachi Apartment, Block C, Uday Nagar, Sector 45, near Delhi Public School',
   city: 'Gurugram',
@@ -79,11 +79,11 @@ export const FAQ = [
   },
   {
     q: 'Which courses does BM Classes offer?',
-    a: 'Focused 2027 batches: 12th Board Chemistry & Biology crash courses (35 hours, 20 mock papers), JEE Main Chemistry & NEET Chemistry crash courses (40 hours, 20 mock papers), a Class 10 Science & Maths rapid course, and online 1-on-1 Science for Classes 9–12.',
+    a: 'Full all-subject programs in small batches of 10–15: JEE Advanced (PCM), JEE Main (PCM), NEET (PCB — Physics, Chemistry & Biology), 12th Boards (PCMB), Class 10 All Subjects, and Class 9 All Subjects — plus specialized Chemistry & Biology crash courses and online 1-on-1 Science.',
   },
   {
-    q: 'Does BM Classes teach all subjects or specialize?',
-    a: 'We specialize where we are strongest: Physical, Organic & Inorganic Chemistry (Boards, JEE & NEET) with BM Sir, Biology (NEET & Boards) with Konika Ma’am, and Class 9–12 Science (plus Maths in our Class 10 rapid batch) with Chumki Ma’am.',
+    q: 'Does BM Classes teach all subjects or only Chemistry?',
+    a: 'We teach all subjects! Full PCM for JEE Main & Advanced, full PCB for NEET, full PCMB for Class 12 Boards, and all subjects for Classes 9 & 10 — alongside dedicated Chemistry & Biology crash courses taught by BM Sir and Konika Ma’am.',
   },
   {
     q: 'How do I join a course or check fees?',
@@ -178,14 +178,15 @@ export function organizationJsonLd() {
     ].map((name) => ({ '@type': 'Place', name })),
     sameAs: BUSINESS.sameAs,
     knowsAbout: [
+      'Physics',
       'Chemistry',
-      'Physical Chemistry',
-      'Organic Chemistry',
-      'Inorganic Chemistry',
-      'NEET Biology',
-      'JEE Main & Advanced Chemistry',
-      'NEET Chemistry',
-      'CBSE Class 10 & 12 Boards',
+      'Mathematics',
+      'Biology',
+      'JEE Main',
+      'JEE Advanced',
+      'NEET UG',
+      'CBSE & ICSE Boards',
+      'Class 9 & 10 Foundation',
     ],
     founder: { '@id': `${SITE_URL}/faculty#bighnaraj-mishra` },
     employee: FACULTY.map((p) => ({ '@id': `${SITE_URL}/faculty#${p.name.toLowerCase().replace(/\s+/g, '-')}` })),
@@ -237,7 +238,7 @@ export function courseJsonLd(c) {
     name: courseName(c),
     description: `${c.kind}: ${c.hours}, ${c.tests}. ${c.focus}.`,
     provider: { '@id': `${SITE_URL}/#organization` },
-    ...(c.teacher
+    ...(c.teacher && !c.teacher.includes('Team')
       ? {
           instructor: {
             '@id': `${SITE_URL}/faculty#${c.teacher.startsWith('BM') ? 'bighnaraj-mishra' : c.teacher.startsWith('Konika') ? 'konika' : 'chumki'}`,

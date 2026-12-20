@@ -10,10 +10,10 @@ import { COURSES, courseName } from '@/data/siteContent';
 
 const TABS = [
   { id: 'all', label: 'All courses' },
-  { id: 'boards', label: '12th Boards' },
-  { id: 'jee', label: 'JEE Main' },
-  { id: 'neet', label: 'NEET' },
-  { id: 'class10', label: 'Class 10' },
+  { id: 'jee', label: 'JEE Main & Adv' },
+  { id: 'neet', label: 'NEET (All Subjects)' },
+  { id: 'boards', label: '12th Boards (PCMB)' },
+  { id: 'foundation', label: 'Class 9 & 10' },
   { id: 'oneonone', label: '1-on-1' },
 ];
 
@@ -55,12 +55,16 @@ function CourseCard({ course, onApply, onPoster }) {
       </div>
 
       <div className="flex items-center gap-3 px-3 sm:px-4 py-3.5">
-        {course.faces && (
-          <Image src={course.faces[0]} alt="" width={80} height={80} className="w-10 h-10 rounded-full object-cover object-top ring-2 ring-white shrink-0" />
+        {course.faces?.length > 0 && (
+          <div className="flex -space-x-2 shrink-0">
+            {course.faces.map((src) => (
+              <Image key={src} src={src} alt="" width={80} height={80} className="w-9 h-9 rounded-full object-cover object-top ring-2 ring-white" />
+            ))}
+          </div>
         )}
         <div className="min-w-0">
-          <p className="text-sm font-semibold text-slate-900 leading-tight">{course.teacher ? `By ${course.teacher}` : 'BM Classes'}</p>
-          <p className="text-sm text-slate-500 leading-tight mt-0.5">{course.mode}</p>
+          <p className="text-sm font-semibold text-slate-900 leading-tight truncate">{course.teacher ? `By ${course.teacher}` : 'BM Classes'}</p>
+          <p className="text-sm text-slate-500 leading-tight mt-0.5 truncate">{course.mode}</p>
         </div>
         <button
           onClick={() => onApply(courseName(course))}
@@ -144,7 +148,7 @@ export default function ProgramsSection({ onOpenRegister }) {
           badgeIcon={Sparkles}
           badgeText="COURSES 2026–27"
           title="Pick your course. Chase your score."
-          subtitle="Short, focused courses for the 2027 boards, JEE Main and NEET, plus 1-on-1 Science."
+          subtitle="Full-subject programs for JEE Main & Advanced (PCM), NEET (PCB), 12th Boards (PCMB), and Classes 9–10 — plus specialized crash courses."
           className="!mb-10"
         />
 

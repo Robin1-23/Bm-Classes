@@ -10,7 +10,7 @@ const SLIDES = [
   {
     badge: '2027 Batches',
     badgeClass: 'bg-indigo-600 text-white',
-    text: '12th Boards, JEE Main & NEET Chemistry enrolling · 10–15 seats',
+    text: 'All subjects enrolling: JEE Main & Adv, NEET, 12th PCMB, Class 9 & 10',
     cta: 'View batches',
     href: '/#batches',
   },

@@ -8,8 +8,8 @@ import WhatsAppIcon from '@/components/WhatsAppIcon';
 import { track } from '@vercel/analytics';
 import { CENTER_INFO } from '@/data/contentData';
 
-const CLASSES = ['Moving to 10th', 'Moving to 11th', 'Moving to 12th', 'Class 12 / Dropper'];
-const SUBJECTS = ['Chemistry', 'Biology', 'Science', 'Maths'];
+const CLASSES = ['Moving to 9th', 'Moving to 10th', 'Moving to 11th', 'Moving to 12th', 'Class 12 / Dropper'];
+const SUBJECTS = ['All Subjects', 'Chemistry', 'Biology', 'Physics', 'Maths', 'Science'];
 const CENTRE_OPTIONS = ['Sector 45', 'Malibu Towne (47)', 'Sector 46', 'Online / Hybrid'];
 const SLOTS = ['10–11 AM', '12–1 PM', '4–5 PM', '6–7 PM'];
 const PERKS = [
@@ -79,7 +79,7 @@ export default function DemoBookingSection() {
     phone: '',
     school: '',
     cls: 'Moving to 12th',
-    subject: 'Chemistry',
+    subject: 'All Subjects',
     centre: 'Sector 45',
     diagnostic: true,
     day: '',
