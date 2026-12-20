@@ -238,7 +238,7 @@ export function courseJsonLd(c) {
     name: courseName(c),
     description: `${c.kind}: ${c.hours}, ${c.tests}. ${c.focus}.`,
     provider: { '@id': `${SITE_URL}/#organization` },
-    ...(c.teacher && !c.teacher.includes('Team')
+    ...(c.teacher && !c.teacher.includes('Team') && !c.teacher.includes('Senior')
       ? {
           instructor: {
             '@id': `${SITE_URL}/faculty#${c.teacher.startsWith('BM') ? 'bighnaraj-mishra' : c.teacher.startsWith('Konika') ? 'konika' : 'chumki'}`,

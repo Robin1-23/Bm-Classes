@@ -55,12 +55,16 @@ function CourseCard({ course, onApply, onPoster }) {
       </div>
 
       <div className="flex items-center gap-3 px-3 sm:px-4 py-3.5">
-        {course.faces?.length > 0 && (
+        {course.faces?.length > 0 ? (
           <div className="flex -space-x-2 shrink-0">
             {course.faces.map((src) => (
               <Image key={src} src={src} alt="" width={80} height={80} className="w-9 h-9 rounded-full object-cover object-top ring-2 ring-white" />
             ))}
           </div>
+        ) : (
+          <span className="w-9 h-9 rounded-full bg-indigo-600 text-white font-heading font-bold text-xs flex items-center justify-center shrink-0 ring-2 ring-white">
+            {course.subject.slice(0, 1).toUpperCase()}
+          </span>
         )}
         <div className="min-w-0">
           <p className="text-sm font-semibold text-slate-900 leading-tight truncate">{course.teacher ? `By ${course.teacher}` : 'BM Classes'}</p>

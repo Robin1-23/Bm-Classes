@@ -31,7 +31,10 @@
 - 12th Board 2027 Chemistry crash course (BM Sir): 35 hours + 20 mock papers, hybrid
 - 12th Board 2027 Biology crash course (Konika Ma'am): 35 hours + 20 mock papers, hybrid
 - JEE Main 2027 Chemistry crash course (BM Sir): 40 hours + 20 JEE Main mock papers, hybrid
+- JEE Main 2027 Physics crash course (Senior Physics Faculty): 40 hours + 20 JEE Main mock papers, hybrid
 - NEET 2027 Chemistry crash course (BM Sir): 40 hours + 20 NEET mock papers, hybrid
+- NEET 2027 Biology crash course (Konika Ma'am): 40 hours + 20 NEET mock papers, hybrid
+- NEET 2027 Physics crash course (Senior Physics Faculty): 40 hours + 20 NEET mock papers, hybrid
 - Class 10 Science & Maths rapid course (Science by Chumki Ma'am): 70 hrs Science + 70 hrs Maths, 15 tests
 - 1-on-1 Science with Chumki Ma'am: online, Classes 9–12, start anytime
 
