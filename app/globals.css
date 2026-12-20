@@ -286,4 +286,4 @@ html.theme-charcoal body {
 .theme-charcoal .site .text-indigo-800 { color: #a5b4fc; }
 .theme-charcoal .site .text-rose-800 { color: #fda4af; }
 .theme-charcoal .site .border-amber-200\/80 { border-color: rgba(251, 191, 36, 0.25); }
-.theme-charcoal .site .border-emerald-300 { border-color: rgba(52, 211, 153, 0.45); }
+.theme-charcoal .site .border-emerald-300, .theme-charcoal .site .border-emerald-200\/80, .theme-charcoal .site .border-emerald-200\/70 { border-color: rgba(52, 211, 153, 0.35); }

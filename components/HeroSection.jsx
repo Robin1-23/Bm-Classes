@@ -43,8 +43,8 @@ export default function HeroSection({ onOpenRegister }) {
 
   // True, checkable facts only. Rating and review count follow CENTER_INFO.
   const credentials = [
-    { value: 'AIR 18 · 22 · 52', label: 'JEE Advanced ranks', tint: 'bg-[#f3f1ff]' },
-    { value: '20+ yrs', label: 'former VMC Academic Head', tint: 'bg-[#eef7ea]' },
+    { value: '100.00 %ile', label: '2 scorers · JEE Main 2024', tint: 'bg-[#f3f1ff]' },
+    { value: 'AIR 198 · 285 · 300', label: 'JEE Advanced ranks', tint: 'bg-[#eef7ea]' },
     { value: '18 yrs', label: 'at FIITJEE', tint: 'bg-[#fdf4e6]' },
     { value: '10–15', label: 'students per batch', tint: 'bg-[#fbf0ee]' },
     { value: `${CENTER_INFO.googleRating} ★`, label: `${CENTER_INFO.googleReviewCount} Google reviews`, tint: 'bg-[#eef4ff]' },

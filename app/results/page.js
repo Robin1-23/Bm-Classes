@@ -20,8 +20,8 @@ export default function ResultsPage() {
         subtitle="Real results and real video reviews from BM Classes students and parents."
         tint="bg-[#fbf0ee]"
         ctaHref="/#book-demo"
-        facts={[{"label":"JEE Advanced","value":"AIR 18"},{"label":"on Google","value":"4.9 ★"}]}
-        wide={{"label":"JEE Main","value":"99.48 percentile, Aaryan Jain"}}
+        facts={[{"label":"JEE Main 2024","value":"100.00%ile"},{"label":"JEE Advanced","value":"AIR 198"}]}
+        wide={{"label":"Perfect 100.00 Percentile","value":"Shivansh Nair & Shayna Sinha (96.6% Boards)"}}
       />
       <ResultsBoard />
       <ResultsSection />

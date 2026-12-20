@@ -2,12 +2,20 @@
 
 import React, { useState, useRef } from 'react';
 import Image from 'next/image';
-import { Sparkles, Trophy, Star, Play, X, Volume2, VolumeX, ArrowRight, ChevronLeft, ChevronRight, UserCheck, Award } from 'lucide-react';
+import Link from 'next/link';
+import { Sparkles, Trophy, Star, Play, X, Volume2, VolumeX, ArrowRight, ChevronLeft, ChevronRight, Award } from 'lucide-react';
 import ScrollReveal from '@/components/ScrollReveal';
 import VideoCard from '@/components/ui/VideoCard';
 import FoldText from '@/components/ui/FoldText';
 import { useModal } from '@/context/ModalContext';
 import { CENTER_INFO } from '@/data/contentData';
+import {
+  JEE_MAIN_2024,
+  JEE_ADVANCED_RANKS,
+  JEE_MAIN_2022,
+  TOP_RESULT_CARDS,
+  RESULTS_ATTRIBUTION,
+} from '@/data/results';
 
 const REVIEWS_VIDEO_DATA = [
   {
@@ -135,10 +143,17 @@ export default function ResultsSection() {
   const [activeReviewVideo, setActiveReviewVideo] = useState(null);
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(false);
+  const [rankTab, setRankTab] = useState('2024');
   const modalVideoRef = useRef(null);
   const reviewCarouselRef = useRef(null);
 
-  const ranks = ['AIR 18', 'AIR 22', 'AIR 52', 'AIR 102', 'AIR 350', 'AIR 1146', 'AIR 2043'];
+  const activeRanks =
+    rankTab === '2024' ? JEE_MAIN_2024 : rankTab === 'adv' ? JEE_ADVANCED_RANKS : JEE_MAIN_2022;
+  const RANK_TABS = [
+    { id: '2024', label: 'JEE Main 2024', count: JEE_MAIN_2024.length },
+    { id: 'adv', label: 'JEE Advanced', count: JEE_ADVANCED_RANKS.length },
+    { id: '2022', label: 'JEE Main 2022', count: JEE_MAIN_2022.length },
+  ];
 
   const scrollLeft = () => {
     if (reviewCarouselRef.current) {
@@ -223,19 +238,110 @@ export default function ResultsSection() {
           </p>
         </ScrollReveal>
 
-        {/* AIR Rank Trophies: 2 Columns on Mobile, Flex Wrap on Desktop */}
-        <ScrollReveal delay={150} direction="up">
-          <div className="grid grid-cols-2 sm:flex sm:flex-wrap justify-center gap-2.5 sm:gap-3.5 mb-14 sm:mb-18 max-w-4xl mx-auto">
-            {ranks.map((rank, idx) => (
-              <div 
-                key={idx}
-                className="bg-white text-slate-950 px-3 sm:px-5 py-2.5 sm:py-3 rounded-2xl whitespace-nowrap font-heading font-extrabold text-xs sm:text-sm tracking-wide flex items-center justify-center gap-2 border border-[#e3e8f5] shadow-xs hover:border-indigo-400 transition-all cursor-default text-center"
+        {/* Verified Results Showcase: 4 highlight stat cards + tabbed student rank cluster */}
+        <ScrollReveal delay={150} direction="up" className="mb-14 sm:mb-16">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+            {TOP_RESULT_CARDS.map((c) => (
+              <div
+                key={c.label}
+                className={`rounded-[26px] border p-6 flex flex-col min-h-[164px] transition-transform duration-300 hover:-translate-y-0.5 ${c.theme}`}
               >
-                <Trophy className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-500 shrink-0" />
-                <span className="text-slate-500 text-xs sm:text-xs">JEE ADV</span>
-                <span className="text-indigo-600 font-bold">{rank}</span>
+                <p className={`text-[11px] font-bold uppercase tracking-[0.14em] ${c.subColor}`}>{c.label}</p>
+                <p className="font-heading font-extrabold text-4xl tracking-[-0.035em] leading-none mt-2.5">
+                  {c.value}
+                </p>
+                <p className={`text-xs font-semibold mt-1.5 ${c.subColor}`}>{c.sub}</p>
+                <div className="mt-auto pt-4 flex flex-col gap-1">
+                  <p className="text-sm font-bold leading-snug">{c.names}</p>
+                  <span className={`w-fit px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${c.pillColor}`}>
+                    {c.extra}
+                  </span>
+                </div>
               </div>
             ))}
+          </div>
+
+          <div className="rounded-[28px] bg-white border border-slate-200/70 p-4 sm:p-6 shadow-xs">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+              <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
+                {RANK_TABS.map((t) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    onClick={() => setRankTab(t.id)}
+                    className={`shrink-0 h-9 px-4 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+                      rankTab === t.id
+                        ? 'bg-slate-950 text-white'
+                        : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                    }`}
+                  >
+                    <span>{t.label}</span>
+                    <span
+                      className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold ${
+                        rankTab === t.id ? 'bg-white/20 text-white' : 'bg-white text-slate-600'
+                      }`}
+                    >
+                      {t.count}
+                    </span>
+                  </button>
+                ))}
+              </div>
+              <Link
+                href="/results"
+                className="shrink-0 inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-indigo-700 hover:text-indigo-900"
+              >
+                Full results wall <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+              {activeRanks.map((r, idx) => (
+                <div
+                  key={r.id}
+                  className={`rounded-2xl px-4 py-3.5 border flex items-center justify-between gap-3 transition-all ${
+                    r.featured
+                      ? 'bg-indigo-600 text-white border-indigo-600'
+                      : `${QUOTE_TINTS[idx % QUOTE_TINTS.length]} text-slate-950 border-slate-200/60`
+                  }`}
+                >
+                  <div className="min-w-0">
+                    <p className={`text-sm font-bold truncate ${r.featured ? 'text-white' : 'text-slate-950'}`}>
+                      {r.name}
+                    </p>
+                    {(r.board || r.year || r.cohort) && (
+                      <p className={`text-[11px] font-semibold mt-0.5 truncate ${r.featured ? 'text-indigo-100' : 'text-slate-600'}`}>
+                        {[r.board, r.year, r.cohort].filter(Boolean).join(' · ')}
+                      </p>
+                    )}
+                  </div>
+                  <div className="text-right shrink-0">
+                    <p className="font-heading font-extrabold text-lg sm:text-xl leading-none tracking-[-0.02em]">
+                      {r.score}
+                    </p>
+                    {r.unit && (
+                      <p className={`text-[10px] font-bold mt-0.5 ${r.featured ? 'text-indigo-200' : 'text-slate-500'}`}>
+                        {r.unit}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              ))}
+
+              <Link
+                href="/results"
+                className="rounded-2xl px-4 py-3.5 bg-[#0b1020] hover:bg-indigo-600 text-white flex items-center justify-between gap-2 transition-colors"
+              >
+                <div>
+                  <p className="text-sm font-bold">And many more…</p>
+                  <p className="text-[11px] text-white/65">See all cohorts</p>
+                </div>
+                <ArrowRight className="w-4 h-4 shrink-0" />
+              </Link>
+            </div>
+
+            <p className="text-[11px] sm:text-xs font-semibold text-slate-500 mt-4 text-center sm:text-left">
+              {RESULTS_ATTRIBUTION}
+            </p>
           </div>
         </ScrollReveal>
 

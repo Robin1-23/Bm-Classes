@@ -17,8 +17,8 @@ export const LOCAL_PAGES = {
       'Specialized JEE Main & Advanced Chemistry taught by BM Sir (former Academic Head, VMC Gurgaon & ex-FIITJEE) in batches of 10–15 at three Gurugram centres.',
     tint: 'bg-[#eef4ff]',
     facts: [
-      { label: 'JEE Advanced ranks', value: 'AIR 18' },
-      { label: 'batch size', value: '10–15' },
+      { label: 'JEE Main 2024', value: '100.00%ile' },
+      { label: 'JEE Advanced', value: 'AIR 198' },
     ],
     courseIds: ['jee-main-2027-chemistry', 'board-2027-chemistry', 'one-on-one-science'],
     faculty: ['Bighnaraj Mishra', 'Chumki'],

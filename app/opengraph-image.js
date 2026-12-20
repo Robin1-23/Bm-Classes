@@ -38,7 +38,7 @@ export default function OpengraphImage() {
         </div>
 
         <div style={{ display: 'flex', gap: 16 }}>
-          {['AIR 18 · 22 · 52', '10–15 per batch', 'Rated 4.9 on Google', 'Sector 45, Gurugram'].map((t) => (
+          {['100.00%ile · AIR 198', '10–15 per batch', 'Rated 4.9 on Google', '3 Centres, Gurugram'].map((t) => (
             <div key={t} style={{ display: 'flex', fontSize: 24, padding: '12px 22px', borderRadius: 999, background: '#ffffff', color: '#0a0a0a', fontWeight: 600 }}>
               {t}
             </div>

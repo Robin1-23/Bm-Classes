@@ -46,7 +46,7 @@ export const MENTORS_DATA = [
     exp: '20+ years',
     subject: 'Physical, Organic & Inorganic',
     badgeBg: 'bg-cyan-400 text-slate-950',
-    highlights: ['Former Academic Head, VMC Gurgaon', 'Former faculty, FIITJEE Kalu Sarai', 'Mentored AIR 18 and AIR 102'],
+    highlights: ['Former Academic Head, VMC Gurgaon', 'Former faculty, FIITJEE Kalu Sarai', 'Mentored 100%ile & AIR 198, 285, 300'],
     tagline: 'Master Organic chemistry via electron push mechanisms. Zero memorization.',
     approach: 'Teaches organic chemistry through reaction mechanisms, so you understand why a reaction happens instead of memorising it.',
   },
