@@ -54,7 +54,7 @@ export default function HeroSection({ onOpenRegister }) {
   const marqueeItems = [...credentials, ...credentials];
 
   return (
-    <section className="relative bg-white pt-28 xs:pt-32 sm:pt-36 lg:pt-40 pb-16 sm:pb-24 overflow-hidden border-b border-slate-100">
+    <section className="relative bg-white pt-32 xs:pt-36 sm:pt-40 lg:pt-40 pb-12 sm:pb-16 overflow-hidden border-b border-slate-100">
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10">
         
@@ -84,7 +84,7 @@ export default function HeroSection({ onOpenRegister }) {
                 ease="power3.out"
                 perspective={700}
                 creaseShading={0.55}
-                fontSize="clamp(2.5rem, 6.4vw, 5.4rem)"
+                fontSize="clamp(2.4rem, 5.6vw, 4.75rem)"
                 fontWeight={800}
                 color="#0b1020"
               />
@@ -188,7 +188,7 @@ export default function HeroSection({ onOpenRegister }) {
       </div>
 
       {/* Credentials strip: pastel pills, gently scrolling (pauses on hover) */}
-      <div className="relative mt-12 sm:mt-16 overflow-hidden py-2" aria-label="Highlights">
+      <div className="relative mt-10 sm:mt-12 overflow-hidden py-2" aria-label="Highlights">
         <div className="pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-32 bg-gradient-to-r from-white to-transparent z-10" />
         <div className="pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-32 bg-gradient-to-l from-white to-transparent z-10" />
         <ul className="animate-marquee flex items-center gap-3 px-3">

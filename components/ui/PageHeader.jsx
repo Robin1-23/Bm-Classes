@@ -22,7 +22,7 @@ export default function PageHeader({
   const WideTag = wide?.href ? 'a' : 'div';
 
   return (
-    <section className="bg-white px-3 sm:px-6 pt-24 sm:pt-28 pb-4">
+    <section className="bg-white px-3 sm:px-6 pt-32 sm:pt-36 pb-4">
       <div className={`max-w-7xl mx-auto rounded-[32px] ${tint} px-6 sm:px-10 lg:px-14 py-10 sm:py-14 grid lg:grid-cols-12 gap-10 items-center`}>
         <div className="lg:col-span-7">
           <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-sm text-slate-500">

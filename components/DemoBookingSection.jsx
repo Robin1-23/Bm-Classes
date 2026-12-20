@@ -2,17 +2,21 @@
 
 import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
-import { CalendarCheck, CheckCircle2, User, Phone, ArrowRight, Clock } from 'lucide-react';
+import { CalendarCheck, CheckCircle2, User, Phone, ArrowRight, Clock, School, Sparkles, MapPin } from 'lucide-react';
 import SectionHeader from '@/components/ui/SectionHeader';
 import WhatsAppIcon from '@/components/WhatsAppIcon';
 import { track } from '@vercel/analytics';
 import { CENTER_INFO } from '@/data/contentData';
 
-const CLASSES = ['Class 9', 'Class 10', 'Class 11', 'Class 12'];
+const CLASSES = ['Moving to 10th', 'Moving to 11th', 'Moving to 12th', 'Class 12 / Dropper'];
 const SUBJECTS = ['Chemistry', 'Biology', 'Science', 'Maths'];
-// ponytail: fixed slot list; move into data/siteContent.js if timings change often
+const CENTRE_OPTIONS = ['Sector 45', 'Malibu Towne (47)', 'Sector 46', 'Online / Hybrid'];
 const SLOTS = ['10–11 AM', '12–1 PM', '4–5 PM', '6–7 PM'];
-const PERKS = ['A real class with the HOD, not a sales pitch', 'Honest feedback on where you stand', 'No fee, no obligation to join'];
+const PERKS = [
+  'A real class with the HOD, not a sales pitch',
+  'Optional free 30-min diagnostic check of basics',
+  'No fee, no obligation to join',
+];
 
 // Next 7 days in the visitor's local time, starting tomorrow
 function nextDays() {
@@ -70,7 +74,17 @@ export default function DemoBookingSection() {
   // Dates are worked out in the visitor's browser only, so a pre-built page never shows stale days
   const [days, setDays] = useState([]);
   useEffect(() => setDays(nextDays()), []);
-  const [form, setForm] = useState({ name: '', phone: '', cls: 'Class 12', subject: 'Chemistry', day: '', slot: '' });
+  const [form, setForm] = useState({
+    name: '',
+    phone: '',
+    school: '',
+    cls: 'Moving to 12th',
+    subject: 'Chemistry',
+    centre: 'Sector 45',
+    diagnostic: true,
+    day: '',
+    slot: '',
+  });
   const [error, setError] = useState('');
   const [sending, setSending] = useState(false);
   const [done, setDone] = useState(null);
@@ -89,28 +103,42 @@ export default function DemoBookingSection() {
     if (!form.slot) return setError('Pick a time.');
 
     const when = days.find((d) => d.key === form.day).label;
-    const summary = `Free demo · ${form.subject} · ${form.cls} · ${when}, ${form.slot}`;
+    const schoolClean = form.school.trim();
+    const diagLabel = form.diagnostic ? ' + 30-min diagnostic' : '';
+    const summary = `Free demo${diagLabel} · ${form.subject} · ${form.cls} · ${form.centre}${schoolClean ? ` · ${schoolClean}` : ''} · ${when}, ${form.slot}`;
 
     // Open WhatsApp before the network call so popup blockers allow it
     const text = encodeURIComponent(
-      `Hi BM Classes, I'd like to book a free demo class.\n\nStudent: ${form.name.trim()}\nClass: ${form.cls}\nSubject: ${form.subject}\nPreferred: ${when}, ${form.slot}\nPhone: ${phone}`
+      `Hi BM Classes, I'd like to book a free demo class${form.diagnostic ? ' with a 30-min diagnostic check' : ''}.\n\n` +
+        `Student: ${form.name.trim()}\n` +
+        `Class: ${form.cls}\n` +
+        `Subject: ${form.subject}\n` +
+        `Centre: ${form.centre}\n` +
+        (schoolClean ? `School: ${schoolClean}\n` : '') +
+        `Preferred: ${when}, ${form.slot}\n` +
+        `Phone: ${phone}`
     );
     const waUrl = `https://wa.me/${CENTER_INFO.phoneRaw.replace(/\D/g, '')}?text=${text}`;
     const popup = window.open(waUrl, '_blank');
 
     setSending(true);
-    track('Lead', { form: 'Demo booking', subject: form.subject });
+    track('Lead', { form: 'Demo booking', subject: form.subject, centre: form.centre, diagnostic: form.diagnostic });
     try {
       await fetch('/api/applications', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ studentName: form.name.trim(), phoneNumber: phone, selectedProgram: summary, source: 'Demo Class Booking' }),
+        body: JSON.stringify({
+          studentName: form.name.trim(),
+          phoneNumber: phone,
+          selectedProgram: summary,
+          source: form.diagnostic ? 'Demo + Diagnostic Booking' : 'Demo Class Booking',
+        }),
       });
     } catch (err) {
       console.error('Demo booking save failed:', err);
     }
     setSending(false);
-    setDone({ when, slot: form.slot, subject: form.subject, waUrl, popupBlocked: !popup });
+    setDone({ when, slot: form.slot, subject: form.subject, centre: form.centre, diagnostic: form.diagnostic, waUrl, popupBlocked: !popup });
   };
 
   const input = 'w-full h-12 pl-11 pr-4 rounded-2xl border border-slate-200 bg-white text-[15px] text-slate-900 placeholder-slate-400 focus:outline-none focus:border-slate-900 focus:ring-4 focus:ring-slate-900/5 transition';
@@ -122,9 +150,9 @@ export default function DemoBookingSection() {
         <div className="lg:col-span-5 lg:sticky lg:top-28">
           <SectionHeader
             badgeIcon={CalendarCheck}
-            badgeText="FREE DEMO CLASS"
+            badgeText="FREE DEMO & DIAGNOSTIC"
             title="Sit in on a class before you decide."
-            subtitle="Pick a subject and a time. We’ll confirm your seat on WhatsApp."
+            subtitle="Choose your centre, subject, and time—and optionally add a free 30-min diagnostic basics check."
             className="!text-left !mx-0 !mb-8"
           />
           <ul className="space-y-3">
@@ -156,7 +184,7 @@ export default function DemoBookingSection() {
               </span>
               <h3 className="font-heading font-extrabold text-3xl tracking-[-0.03em] text-slate-950 mt-5">You’re almost in.</h3>
               <p className="text-slate-700 mt-2">
-                {done.subject} demo · {done.when}, {done.slot}. We’ll confirm on WhatsApp shortly.
+                {done.subject} demo{done.diagnostic ? ' + 30-min diagnostic' : ''} · {done.centre} · {done.when}, {done.slot}. We’ll confirm on WhatsApp shortly.
               </p>
               {done.popupBlocked && (
                 <a href={done.waUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 mt-6 h-12 px-6 rounded-full bg-[#25D366] text-white text-sm font-semibold">
@@ -169,7 +197,7 @@ export default function DemoBookingSection() {
             </div>
           ) : (
             <form onSubmit={handleSubmit} noValidate>
-              <div className="rounded-[22px] bg-[#f5f7ff] p-5 sm:p-7 space-y-7">
+              <div className="rounded-[22px] bg-[#f5f7ff] p-5 sm:p-7 space-y-6">
                 <Step n="1" title="Who’s coming?">
                   <div className="grid sm:grid-cols-2 gap-3">
                     <label className="relative block">
@@ -183,15 +211,49 @@ export default function DemoBookingSection() {
                       <input className={input} value={form.phone} onChange={(e) => set('phone')(e.target.value)} placeholder="Mobile number" inputMode="numeric" autoComplete="tel" maxLength={14} />
                     </label>
                   </div>
+                  <label className="relative block mt-3">
+                    <span className="sr-only">School name (optional)</span>
+                    <School className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                    <input
+                      className={input}
+                      value={form.school}
+                      onChange={(e) => set('school')(e.target.value)}
+                      placeholder="School name (optional — e.g. DPS Sector 45)"
+                      maxLength={80}
+                    />
+                  </label>
                 </Step>
 
-                <Step n="2" title="Class and subject">
-                  <Chips label="Class" options={CLASSES} value={form.cls} onChange={set('cls')} />
+                <Step n="2" title="Class moving to & subject">
+                  <Chips label="Class moving to" options={CLASSES} value={form.cls} onChange={set('cls')} />
                   <div className="h-3" />
                   <Chips label="Subject" options={SUBJECTS} value={form.subject} onChange={set('subject')} />
                 </Step>
 
-                <Step n="3" title="Pick a day">
+                <Step n="3" title="Preferred centre">
+                  <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Preferred centre">
+                    {CENTRE_OPTIONS.map((c) => {
+                      const active = c === form.centre;
+                      return (
+                        <button
+                          key={c}
+                          type="button"
+                          role="radio"
+                          aria-checked={active}
+                          onClick={() => set('centre')(c)}
+                          className={`h-10 px-4 rounded-full text-sm font-semibold border inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+                            active ? 'bg-slate-950 text-white border-slate-950' : 'bg-white text-slate-700 border-slate-200 hover:border-slate-400'
+                          }`}
+                        >
+                          <MapPin className={`w-3.5 h-3.5 ${active ? 'text-amber-300' : 'text-indigo-500'}`} />
+                          {c}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </Step>
+
+                <Step n="4" title="Pick a day & time">
                   <div role="radiogroup" aria-label="Day" className="grid grid-cols-4 sm:grid-cols-7 gap-2">
                     {days.length === 0 &&
                       Array.from({ length: 7 }, (_, i) => <span key={i} className="h-[76px] rounded-2xl bg-white border border-slate-200" />)}
@@ -216,10 +278,8 @@ export default function DemoBookingSection() {
                       );
                     })}
                   </div>
-                </Step>
 
-                <Step n="4" title="Pick a time">
-                  <div role="radiogroup" aria-label="Time" className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  <div role="radiogroup" aria-label="Time" className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3">
                     {SLOTS.map((slot) => {
                       const active = slot === form.slot;
                       return (
@@ -240,6 +300,47 @@ export default function DemoBookingSection() {
                     })}
                   </div>
                 </Step>
+
+                {/* Free 30-min diagnostic check toggle */}
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={form.diagnostic}
+                  onClick={() => set('diagnostic')(!form.diagnostic)}
+                  className={`w-full text-left rounded-2xl border p-4 flex items-center justify-between gap-4 transition-all cursor-pointer ${
+                    form.diagnostic
+                      ? 'bg-[#eef7ea] border-emerald-300'
+                      : 'bg-white border-slate-200 hover:border-slate-400'
+                  }`}
+                >
+                  <div className="flex items-start gap-3 min-w-0">
+                    <span
+                      className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5 ${
+                        form.diagnostic ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-500'
+                      }`}
+                    >
+                      <Sparkles className="w-4 h-4" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-sm font-bold text-slate-950">Want a free 30-min diagnostic check?</p>
+                      <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
+                        A quick basics review with the HOD so you leave with honest feedback on your strengths &amp; gaps.
+                      </p>
+                    </div>
+                  </div>
+                  <span
+                    aria-hidden="true"
+                    className={`relative inline-flex h-6 w-11 shrink-0 rounded-full transition-colors ${
+                      form.diagnostic ? 'bg-emerald-600' : 'bg-slate-300'
+                    }`}
+                  >
+                    <span
+                      className={`inline-block h-5 w-5 rounded-full bg-white shadow transform transition-transform mt-0.5 ${
+                        form.diagnostic ? 'translate-x-5' : 'translate-x-0.5'
+                      }`}
+                    />
+                  </span>
+                </button>
               </div>
 
               <div className="flex flex-col sm:flex-row sm:items-center gap-3 px-3 sm:px-5 py-4">
@@ -252,7 +353,7 @@ export default function DemoBookingSection() {
                   disabled={sending}
                   className="h-12 px-6 rounded-full bg-slate-950 hover:bg-indigo-600 disabled:opacity-60 text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
                 >
-                  {sending ? 'Sending…' : 'Book my free demo'}
+                  {sending ? 'Sending…' : form.diagnostic ? 'Book demo + diagnostic' : 'Book my free demo'}
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </div>

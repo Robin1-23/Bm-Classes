@@ -272,3 +272,18 @@ html.theme-charcoal body {
 /* Body copy a touch brighter for comfort */
 .theme-charcoal .site .text-slate-700, .theme-charcoal .site .text-slate-600 { color: rgba(255, 255, 255, 0.7); }
 .theme-charcoal .site .text-slate-500 { color: rgba(255, 255, 255, 0.52); }
+
+/* Semantic status pills & borders in dark theme */
+.theme-charcoal .site .bg-emerald-50 { background-color: rgba(16, 185, 129, 0.14); border-color: rgba(52, 211, 153, 0.3); }
+.theme-charcoal .site .bg-amber-50, .theme-charcoal .site .bg-amber-100 { background-color: rgba(245, 158, 11, 0.14); border-color: rgba(251, 191, 36, 0.3); }
+.theme-charcoal .site .bg-sky-100 { background-color: rgba(56, 189, 248, 0.14); border-color: rgba(125, 211, 252, 0.3); }
+.theme-charcoal .site .bg-indigo-100 { background-color: rgba(129, 140, 248, 0.16); border-color: rgba(165, 180, 252, 0.3); }
+.theme-charcoal .site .bg-emerald-100 { background-color: rgba(16, 185, 129, 0.16); border-color: rgba(52, 211, 153, 0.3); }
+.theme-charcoal .site .bg-rose-100 { background-color: rgba(244, 63, 94, 0.14); border-color: rgba(251, 113, 133, 0.3); }
+.theme-charcoal .site .text-amber-800 { color: #fcd34d; }
+.theme-charcoal .site .text-emerald-800 { color: #6ee7b7; }
+.theme-charcoal .site .text-sky-800 { color: #7dd3fc; }
+.theme-charcoal .site .text-indigo-800 { color: #a5b4fc; }
+.theme-charcoal .site .text-rose-800 { color: #fda4af; }
+.theme-charcoal .site .border-amber-200\/80 { border-color: rgba(251, 191, 36, 0.25); }
+.theme-charcoal .site .border-emerald-300 { border-color: rgba(52, 211, 153, 0.45); }

@@ -33,6 +33,8 @@ const COLUMNS = [
     title: 'Visit',
     links: [
       ['Free demo class', '/#book-demo'],
+      ['Live batch status', '/#batches'],
+      ['Exam Calendar 2027', '/exam-calendar'],
       ['Directions', CENTER_INFO.googleReviewsUrl],
       ['Contact', '/contact'],
     ],

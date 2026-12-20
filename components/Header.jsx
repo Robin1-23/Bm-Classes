@@ -8,6 +8,7 @@ import { Menu, X, Phone, ArrowRight, Sparkles } from 'lucide-react';
 import WhatsAppIcon from '@/components/WhatsAppIcon';
 import { useModal } from '@/context/ModalContext';
 import ThemeToggle from '@/components/ThemeToggle';
+import AnnouncementBar from '@/components/AnnouncementBar';
 
 export default function Header({ onOpenRegister }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -41,8 +42,9 @@ export default function Header({ onOpenRegister }) {
     { label: 'Why Us', href: '/why-us' },
     { label: 'Courses', href: '/programs' },
     { label: 'Faculty', href: '/faculty' },
-    { label: 'Reviews', href: '/results' },
-    { label: 'Contact Us', href: '/contact' },
+    { label: 'Results', href: '/results' },
+    { label: 'Exams', href: '/exam-calendar' },
+    { label: 'Contact', href: '/contact' },
   ];
 
   const whatsappUrl = "https://wa.me/919899818241?text=Hi%20BM%20CLASSES%2C%20I%20would%20like%20to%20know%20more%20about%20your%20coaching%20programs.";
@@ -117,6 +119,8 @@ export default function Header({ onOpenRegister }) {
           </div>
 
         </div>
+
+        <AnnouncementBar hidden={scrolled} />
 
       </header>
 
