@@ -15,8 +15,8 @@ export default function ResultsPage() {
       <PageHeader
         breadcrumb="Results"
         badgeText="JEE & NEET results"
-        title="Our toppers"
-        soft="did the talking."
+        title="JEE results & student reviews."
+        soft="Our toppers did the talking."
         subtitle="Real results and real video reviews from BM Classes students and parents."
         tint="bg-[#fbf0ee]"
         ctaHref="/#book-demo"

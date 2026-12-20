@@ -2,7 +2,7 @@ import { pageMetadata, breadcrumbJsonLd, JsonLd } from '@/data/seo';
 
 export const metadata = pageMetadata({
   title: "Why Small-Batch JEE & NEET Coaching Works",
-  description: "Why a batch of 10–15 taught by former FIITJEE and VMC HODs beats large coaching classes: weekly check-ups, same-day doubts, and a teacher who knows your name.",
+  description: "Why batches of 10–15 taught by ex-VMC & ex-FIITJEE faculty beat large coaching halls: weekly check-ups, same-day doubts, and school-safe breaks.",
   path: '/why-us',
 });
 

@@ -27,6 +27,10 @@ const COLUMNS = [
       ['Why us', '/why-us'],
       ['Faculty', '/faculty'],
       ['Results', '/results'],
+      ['Parent guides', '/guides'],
+      ['Sector 45 centre', '/centres/sector-45'],
+      ['Malibu Towne centre', '/centres/malibu-towne'],
+      ['Sector 46 centre', '/centres/sector-46'],
     ],
   },
   {

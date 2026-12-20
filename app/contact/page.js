@@ -12,8 +12,8 @@ export default function ContactPage() {
       <PageHeader
         breadcrumb="Contact"
         badgeText="Sector 45 · Malibu Towne · Sector 46"
-        title="Come see"
-        soft="the classroom."
+        title="Visit BM Classes in Gurugram."
+        soft="3 centres near you."
         subtitle="Meet the HOD, get a plan for your preparation, and see where you’d study."
         tint="bg-[#eef4ff]"
         facts={[{"label":"centres in Gurugram","value":"3"},{"label":"on Google","value":"4.9 ★"}]}

@@ -1,8 +1,8 @@
 import { pageMetadata, breadcrumbJsonLd, JsonLd, courseListJsonLd } from '@/data/seo';
 
 export const metadata = pageMetadata({
-  title: "Crash Courses 2027: Boards, JEE Main, NEET & Class 10",
-  description: "12th Board Chemistry and Biology, JEE Main and NEET Chemistry crash courses for 2027, a Class 10 rapid course and 1-on-1 Science. Hybrid classes in Gurugram (Gurgaon) and online.",
+  title: "Courses 2027: Boards, JEE Main, NEET & Class 10",
+  description: "2027 crash courses for 12th Board Chemistry & Biology, JEE Main & NEET Chemistry, Class 10 Science & Maths, and 1-on-1 Science in Gurugram & online.",
   path: '/programs',
 });
 

@@ -15,8 +15,8 @@ export default function ProgramsPage() {
       <PageHeader
         breadcrumb="Courses"
         badgeText="Courses 2026–27"
-        title="Short courses."
-        soft="Serious results."
+        title="JEE, NEET & Board courses in Gurugram."
+        soft="Short courses. Serious results."
         subtitle="Crash courses for the 2027 boards, JEE Main and NEET, a rapid Class 10 course, and 1-on-1 Science. Online and offline."
         tint="bg-[#fdf4e6]"
         facts={[NEXT ? { label: 'next batch starts', value: NEXT.start.replace(/ \d{4}$/, '') } : { label: 'batches', value: 'Ongoing' }, { label: 'mock papers', value: 'Up to 20' }]}

@@ -1,7 +1,7 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Check, MapPin, ChevronDown } from 'lucide-react';
+import { ArrowRight, Check, MapPin, ChevronDown, BookOpen } from 'lucide-react';
 import PageHeader from '@/components/ui/PageHeader';
 import DemoBookingSection from '@/components/DemoBookingSection';
 import { COURSES, CENTRES, courseName } from '@/data/siteContent';
@@ -72,8 +72,30 @@ export default function LocalLanding({ slug }) {
         </div>
       </section>
 
+      {/* Syllabus / High-Yield Coverage */}
+      {p.syllabusHighlights && (
+        <section className="bg-[#f5f7ff] py-16 lg:py-20 border-t border-[#e3e8f5]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6">
+            <h2 className="font-heading font-extrabold text-3xl sm:text-4xl tracking-[-0.03em] text-slate-950">
+              What we cover. <span className="text-slate-400">Depth without fluff.</span>
+            </h2>
+            <div className="grid md:grid-cols-3 gap-5 mt-8">
+              {p.syllabusHighlights.map((s, i) => (
+                <article key={s.title} className="rounded-[28px] bg-white p-2 border border-slate-200/70">
+                  <div className={`h-full rounded-[22px] ${TINTS[i % 3]} p-6`}>
+                    <BookOpen className="w-5 h-5 text-indigo-700" />
+                    <h3 className="font-heading font-bold text-xl tracking-[-0.02em] text-slate-950 mt-3">{s.title}</h3>
+                    <p className="text-sm text-slate-700 leading-relaxed mt-2">{s.items}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Courses */}
-      <section className="bg-[#f5f7ff] py-16 lg:py-24 border-y border-[#e3e8f5]">
+      <section className="bg-white py-16 lg:py-24 border-y border-[#e3e8f5]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <h2 className="font-heading font-extrabold text-3xl sm:text-4xl tracking-[-0.03em] text-slate-950">
             Courses running now. <span className="text-slate-400">Online or in Gurugram.</span>
@@ -101,7 +123,7 @@ export default function LocalLanding({ slug }) {
       </section>
 
       {/* Faculty */}
-      <section className="bg-white py-16 lg:py-24">
+      <section className="bg-[#f5f7ff] py-16 lg:py-24 border-b border-[#e3e8f5]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <h2 className="font-heading font-extrabold text-3xl sm:text-4xl tracking-[-0.03em] text-slate-950">
             Your teachers. <span className="text-slate-400">Not their assistants.</span>
@@ -126,34 +148,34 @@ export default function LocalLanding({ slug }) {
         </div>
       </section>
 
-      {/* Centres */}
-      <section className="bg-[#f5f7ff] py-16 lg:py-24 border-y border-[#e3e8f5]">
+      {/* Centres — internal links to dedicated local centre pages */}
+      <section className="bg-white py-16 lg:py-24 border-b border-[#e3e8f5]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <h2 className="font-heading font-extrabold text-3xl sm:text-4xl tracking-[-0.03em] text-slate-950">
             3 centres in Gurugram. <span className="text-slate-400">Pick the closest.</span>
           </h2>
           <div className="grid md:grid-cols-3 gap-5 mt-10">
             {CENTRES.map((c, i) => (
-              <a key={c.id} href={c.maps} target="_blank" rel="noopener noreferrer" className="rounded-[28px] bg-white p-2 border border-slate-200/70 hover:border-slate-400 transition-colors">
+              <Link key={c.id} href={`/centres/${c.slug}`} className="rounded-[28px] bg-white p-2 border border-slate-200/70 hover:border-slate-400 transition-colors">
                 <span className={`block h-full rounded-[22px] ${TINTS[i]} p-6`}>
                   <MapPin className="w-5 h-5 text-slate-700" />
                   <span className="block font-heading font-bold text-xl tracking-[-0.02em] text-slate-950 mt-3">{c.name}</span>
                   <span className="block text-sm text-slate-600 mt-1">{c.address}</span>
-                  <span className="block text-sm font-semibold text-slate-950 mt-4">Get directions →</span>
+                  <span className="block text-sm font-semibold text-indigo-700 mt-4">Centre details &amp; map →</span>
                 </span>
-              </a>
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
       {/* FAQ */}
-      <section className="bg-white py-16 lg:py-24">
+      <section className="bg-[#f5f7ff] py-16 lg:py-24 border-b border-[#e3e8f5]">
         <div className="max-w-3xl mx-auto px-4 sm:px-6">
           <h2 className="font-heading font-extrabold text-3xl sm:text-4xl tracking-[-0.03em] text-slate-950">Questions parents ask</h2>
           <div className="mt-8 space-y-3">
             {p.faq.map(({ q, a }) => (
-              <details key={q} className="group rounded-[22px] bg-[#f5f7ff] px-5 py-4 open:bg-white open:ring-1 open:ring-slate-200">
+              <details key={q} className="group rounded-[22px] bg-white px-5 py-4 border border-slate-200/70">
                 <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-slate-950">
                   <h3>{q}</h3>
                   <ChevronDown className="w-5 h-5 shrink-0 text-slate-500 transition-transform group-open:rotate-180" />
@@ -168,8 +190,11 @@ export default function LocalLanding({ slug }) {
                 {o.nav}
               </Link>
             ))}
-            <Link href="/results" className="h-10 px-4 rounded-full bg-white border border-slate-200 hover:border-slate-400 text-sm font-semibold text-slate-900 inline-flex items-center">
-              Student results
+            <Link href="/exam-calendar" className="h-10 px-4 rounded-full bg-white border border-slate-200 hover:border-slate-400 text-sm font-semibold text-slate-900 inline-flex items-center">
+              2027 Exam Calendar
+            </Link>
+            <Link href="/guides" className="h-10 px-4 rounded-full bg-white border border-slate-200 hover:border-slate-400 text-sm font-semibold text-slate-900 inline-flex items-center">
+              Parent Guides
             </Link>
           </nav>
         </div>

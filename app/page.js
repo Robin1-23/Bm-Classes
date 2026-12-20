@@ -14,10 +14,11 @@ import AcademicTimelineSection from '@/components/AcademicTimelineSection';
 import AdmissionJourneySection from '@/components/AdmissionJourneySection';
 import DemoBookingSection from '@/components/DemoBookingSection';
 import CenterLocationSection from '@/components/CenterLocationSection';
+import GuidesPreviewSection from '@/components/GuidesPreviewSection';
 import FaqSection from '@/components/FaqSection';
 import { useModal } from '@/context/ModalContext';
 
-// Order: promise → countdown → proof → people → programs → batches → reasons → school-safe plan → process → demo → visit → faq
+// Order: promise → countdown → proof → people → programs → batches → reasons → school-safe plan → process → demo → visit → guides → faq
 export default function Home() {
   const { openRegister } = useModal();
 
@@ -36,6 +37,7 @@ export default function Home() {
       <AdmissionJourneySection onOpenRegister={openRegister} />
       <DemoBookingSection />
       <CenterLocationSection />
+      <GuidesPreviewSection />
       <FaqSection />
     </>
   );

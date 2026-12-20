@@ -15,7 +15,7 @@ export const metadata = {
     template: '%s | BM Classes Gurugram',
   },
   description:
-    'BM Classes (Chemistry By Bighnaraj Sir): IIT JEE, NEET and Chemistry coaching in Gurgaon / Gurugram by former FIITJEE and VMC HODs. Batches of 10–15, rated 4.9 on Google, 3 centres. Free demo.',
+    'Small-batch Chemistry, Biology, JEE Main/Advanced & NEET coaching in Gurugram by ex-VMC Academic Head & ex-FIITJEE faculty. 10–15 per batch, 4.9★ Google.',
   applicationName: 'BM Classes',
   alternates: { canonical: '/' },
   openGraph: {

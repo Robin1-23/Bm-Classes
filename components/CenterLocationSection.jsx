@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import { MapPin, Phone, Navigation, Share2, Copy, Check, Star } from 'lucide-react';
+import Link from 'next/link';
+import { MapPin, Phone, Navigation, Share2, Copy, Check, Star, ArrowRight } from 'lucide-react';
 import SectionHeader from '@/components/ui/SectionHeader';
 import ScrollReveal from '@/components/ScrollReveal';
 import WhatsAppIcon from '@/components/WhatsAppIcon';
@@ -94,6 +95,9 @@ export default function CenterLocationSection() {
               <a href={shareUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 h-10 px-4 rounded-full bg-white border border-slate-200 text-sm font-semibold hover:border-slate-400">
                 <Share2 className="w-4 h-4" /> Share
               </a>
+              <Link href={`/centres/${centre.slug}`} className="inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-sm font-semibold hover:bg-indigo-100 transition-colors">
+                Centre page <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
             </div>
           </ScrollReveal>
 

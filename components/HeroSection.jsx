@@ -94,7 +94,7 @@ export default function HeroSection({ onOpenRegister }) {
           {/* Subheading Copy (Short & Punchy) */}
           <ScrollReveal delay={250} direction="up">
             <p className="text-slate-700 font-semibold text-lg sm:text-xl leading-relaxed max-w-xl mx-auto lg:mx-0 mb-8">
-              No crowds. No junior tutors. Just the Ex-HODs of FIITJEE & VMC teaching you by name.
+              No crowds. No junior tutors. Just senior ex-VMC &amp; ex-FIITJEE faculty teaching you by name.
             </p>
           </ScrollReveal>
 

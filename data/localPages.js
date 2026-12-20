@@ -7,14 +7,14 @@ export const LOCAL_PAGES = {
   'jee-coaching-gurgaon': {
     path: '/jee-coaching-gurgaon',
     nav: 'IIT JEE coaching in Gurgaon',
-    metaTitle: 'Best IIT JEE Coaching in Gurgaon (Gurugram) — Small Batches',
+    metaTitle: 'IIT JEE Chemistry Coaching in Gurgaon (Small Batches)',
     metaDescription:
-      'Looking for the best IIT JEE coaching in Gurgaon / Gurugram? BM Classes: JEE Chemistry by BM Sir, ex-Academic Head VMC Gurgaon. Batches of 10–15, AIR 18, 22 and 52. Free demo.',
-    badge: 'IIT JEE coaching · Gurgaon',
-    title: 'IIT JEE coaching',
+      'Small-batch JEE Main & Advanced Chemistry coaching in Gurgaon by BM Sir (ex-VMC Academic Head, ex-FIITJEE). 10–15 per batch, 3 centres, 4.9★ Google. Free demo.',
+    badge: 'IIT JEE Chemistry · Gurgaon',
+    title: 'IIT JEE Chemistry coaching',
     soft: 'in Gurgaon (Gurugram).',
     subtitle:
-      'JEE Main and Advanced Chemistry taught by BM Sir himself, former Academic Head at VMC Gurgaon, in batches of 10–15 students at three Gurugram centres.',
+      'Specialized JEE Main & Advanced Chemistry taught by BM Sir (former Academic Head, VMC Gurgaon & ex-FIITJEE) in batches of 10–15 at three Gurugram centres.',
     tint: 'bg-[#eef4ff]',
     facts: [
       { label: 'JEE Advanced ranks', value: 'AIR 18' },
@@ -23,36 +23,50 @@ export const LOCAL_PAGES = {
     courseIds: ['jee-main-2027-chemistry', 'board-2027-chemistry', 'one-on-one-science'],
     faculty: ['Bighnaraj Mishra', 'Chumki'],
     intro: {
-      heading: 'Looking for the best IIT JEE coaching in Gurgaon?',
+      heading: 'Looking for focused IIT JEE Chemistry coaching in Gurgaon?',
       paras: [
-        'Most JEE aspirants in Gurugram choose between big chains with batches of 60 or more and small local tutors. BM Classes sits in between: senior teachers who spent years at FIITJEE and VMC, teaching small batches themselves, close to home.',
-        'Chemistry is where JEE ranks are often won or lost, because it is the most scoring of the three subjects when the concepts are clear. BM Sir (Bighnaraj Mishra) has taught JEE Chemistry for over 20 years, including as Academic Head at VMC Gurgaon and as faculty at FIITJEE Kalu Sarai. His students include JEE Advanced AIR 18, AIR 22 and AIR 52.',
+        'Most JEE aspirants in Gurugram choose between big chains with batches of 60+ or unverified local tutors. BM Classes sits right in between: veteran teachers who spent years at FIITJEE and VMC, teaching small batches themselves, close to home.',
+        'Chemistry is where JEE ranks are won quickly because it is the most scoring of the three subjects when concepts are clear. BM Sir (Bighnaraj Mishra) has taught Physical, Organic & Inorganic Chemistry for over 20 years — including as Academic Head at VMC Gurgaon and as faculty at FIITJEE Kalu Sarai.',
       ],
     },
+    syllabusHighlights: [
+      {
+        title: 'Physical Chemistry',
+        items: 'Mole Concept, Thermodynamics, Chemical & Ionic Equilibrium, Electrochemistry, Kinetics, Solutions & numerical accuracy drills.',
+      },
+      {
+        title: 'Organic Chemistry',
+        items: 'Mechanism-first GOC, Isomerism, Hydrocarbons, Haloalkanes, Carbonyls, Amines & Biomolecules — zero rote memorization.',
+      },
+      {
+        title: 'Inorganic Chemistry',
+        items: 'Chemical Bonding (VSEPR, MOT), Periodic Trends, Coordination Compounds, d- & f-Block, and line-by-line NCERT revision.',
+      },
+    ],
     compare: [
-      ['Who actually teaches you', 'BM Sir teaches every JEE Chemistry class. No junior assistants.'],
-      ['Batch size', '10–15 students, so every doubt is solved the same day.'],
-      ['Tests', 'The JEE Main 2027 Chemistry crash course includes 20 JEE Main mock papers.'],
-      ['Track record', 'JEE Advanced AIR 18, AIR 22, AIR 52; JEE Main 99+ percentile.'],
-      ['Reviews', 'Rated 4.9 on Google from 65 reviews (as “Chemistry By Bighnaraj Sir”).'],
-      ['Location', `Three centres in Gurugram, easy to reach from ${AREAS}.`],
+      ['Subject focus', 'Dedicated JEE Main & Advanced Chemistry by BM Sir (no diluted multi-hall teaching).'],
+      ['Who actually teaches', 'BM Sir teaches every JEE Chemistry class himself. Zero junior assistants.'],
+      ['Batch size', '10–15 students, so every doubt is resolved the same day.'],
+      ['Mock tests', 'JEE Main 2027 Chemistry crash course includes 20 full JEE Main mock papers.'],
+      ['Reviews', 'Rated 4.9 on Google from 65 reviews (listed as “Chemistry By Bighnaraj Sir”).'],
+      ['Location', `Three Gurugram centres, easy to reach from ${AREAS}.`],
     ],
     faq: [
       {
-        q: 'Which is the best IIT JEE coaching in Gurgaon?',
-        a: 'The best coaching is the one where a senior teacher knows you by name. BM Classes in Sector 45, Gurugram is run by former FIITJEE and VMC faculty, keeps batches to 10–15 students, and is rated 4.9 on Google from 65 reviews. Its students have achieved JEE Advanced AIR 18, AIR 22 and AIR 52.',
+        q: 'Which is the best IIT JEE Chemistry coaching in Gurgaon?',
+        a: 'BM Classes (Sector 45, Malibu Towne/47 & Sector 46, Gurugram) is led by Bighnaraj Mishra (BM Sir), former Academic Head at VMC Gurgaon and ex-FIITJEE faculty. Batches are capped at 10–15 students and rated 4.9★ on Google from 65 reviews.',
       },
       {
-        q: 'Does BM Classes teach JEE Main and JEE Advanced?',
-        a: 'Yes. BM Sir teaches JEE Chemistry to Advanced level. The current batch is the JEE Main 2027 Chemistry crash course: 40 hours of classes and 20 JEE Main mock papers, starting 10 November 2026, online or at a Gurugram centre.',
+        q: 'Does BM Classes teach full PCM or specialize in Chemistry for JEE?',
+        a: 'For JEE Main & Advanced we specialize in Chemistry (Physical, Organic & Inorganic) so students get deep mastery in the highest-scoring subject. We also offer Class 10 Science & Maths and 1-on-1 Science for Classes 9–12.',
       },
       {
-        q: 'Is BM Classes in Gurgaon or Gurugram?',
-        a: 'Both — Gurgaon was renamed Gurugram in 2016. BM Classes has three centres there: Sector 45 (near DPS), Malibu Towne in Sector 47, and Sector 46.',
+        q: 'When does the next JEE Main 2027 Chemistry batch start?',
+        a: 'Rolling batches run through Jan 2027 alongside hybrid online/offline access: 40 hours of focused classes plus 20 JEE Main mock papers.',
       },
       {
-        q: 'Can I try a JEE class before joining?',
-        a: 'Yes. Book a free demo class on the website or WhatsApp +91 98998 18241. The team confirms your slot on WhatsApp and shares fees and timings on the call.',
+        q: 'Can I attend a free demo class before joining?',
+        a: 'Yes. Book a free demo class and optional 30-min diagnostic basics check on our website or WhatsApp +91 98998 18241.',
       },
     ],
   },
@@ -60,52 +74,66 @@ export const LOCAL_PAGES = {
   'neet-coaching-gurgaon': {
     path: '/neet-coaching-gurgaon',
     nav: 'NEET coaching in Gurgaon',
-    metaTitle: 'Best NEET Coaching in Gurgaon (Gurugram) for MBBS — Small Batches',
+    metaTitle: 'NEET Chemistry & Biology Coaching in Gurgaon — Small Batches',
     metaDescription:
-      'Looking for the best NEET / MBBS entrance coaching in Gurgaon or Gurugram? NEET Chemistry by BM Sir and Biology by Konika Ma’am, ex-FIITJEE faculty. Batches of 10–15. Free demo.',
-    badge: 'NEET & MBBS entrance · Gurgaon',
-    title: 'NEET coaching',
+      'Small-batch NEET Chemistry (BM Sir) & Biology (Konika Ma’am) coaching in Gurgaon. 20+ yrs experience, 10–15 per batch, hybrid, 4.9★ Google. Book a free demo.',
+    badge: 'NEET Chemistry & Biology · Gurgaon',
+    title: 'NEET Chemistry & Biology',
     soft: 'in Gurgaon (Gurugram).',
     subtitle:
-      'Get into MBBS with NEET Chemistry from BM Sir and Biology from Konika Ma’am — senior teachers with 20+ years each, in batches of 10–15 students.',
+      'Biology & Chemistry make up 75% of NEET (540/720 marks). Learn both directly from BM Sir and Konika Ma’am in batches of 10–15 at three Gurugram centres.',
     tint: 'bg-[#eef7ea]',
     facts: [
-      { label: 'NEET Chemistry', value: '40 hrs' },
+      { label: 'NEET weightage covered', value: '75%' },
       { label: 'mock papers', value: '20' },
     ],
     courseIds: ['neet-2027-chemistry', 'board-2027-biology', 'one-on-one-science'],
     faculty: ['Bighnaraj Mishra', 'Konika', 'Chumki'],
     intro: {
-      heading: 'Looking for the best NEET coaching in Gurgaon?',
+      heading: 'Why focus on Biology & Chemistry for NEET in Gurgaon?',
       paras: [
-        'NEET is the entrance exam for MBBS and BDS seats across India, and Biology and Chemistry together make up three-quarters of the paper. That is exactly where BM Classes is strongest.',
-        'NEET Chemistry is taught by BM Sir (20+ years, former Academic Head at VMC Gurgaon). Biology is taught by Konika Ma’am, who has 20 years of experience, taught the FIITJEE KVPY batch and was faculty at DPS Sushant Lok. Both teach in batches of 10–15, so no student gets lost at the back of a hall.',
+        'In NEET UG, Biology (360 marks) and Chemistry (180 marks) together decide 540 out of 720 marks. That is the exact two-subject strength BM Classes is built around.',
+        'NEET Chemistry is taught by BM Sir (20+ years, former Academic Head at VMC Gurgaon). Biology is taught by Konika Ma’am (20 years, ex-FIITJEE KVPY batch & DPS Sushant Lok). Both teach small batches of 10–15 with zero junior substitutes.',
       ],
     },
+    syllabusHighlights: [
+      {
+        title: 'NEET Chemistry',
+        items: 'NCERT line-by-line Inorganic, reaction-mechanism Organic, and quick-formula Physical Chemistry drills for high accuracy.',
+      },
+      {
+        title: 'NEET & Board Biology',
+        items: 'Botany & Zoology diagrams, Genetics, Biotechnology, Human Physiology, and assertion-reason NCERT statement practice.',
+      },
+      {
+        title: 'Exam Stamina',
+        items: '20 NEET-pattern mock papers plus same-day doubt clearing so students gain speed without careless negative marking.',
+      },
+    ],
     compare: [
-      ['Who actually teaches you', 'BM Sir for Chemistry and Konika Ma’am for Biology. No junior assistants.'],
+      ['Subject focus', 'Dedicated NEET Chemistry (BM Sir) & Biology (Konika Ma’am) — 75% of the NEET paper.'],
       ['Batch size', '10–15 students per batch.'],
-      ['Tests', 'The NEET 2027 Chemistry crash course includes 20 NEET mock papers.'],
-      ['Boards too', 'A 12th Board 2027 Biology crash course runs alongside, so board and NEET prep don’t clash.'],
+      ['Mock tests', 'NEET 2027 Chemistry & Board Biology crash courses include 20 mock papers each.'],
+      ['Boards too', 'Parallel CBSE Class 12 Board preparation so school exams and NEET never clash.'],
       ['Reviews', 'Rated 4.9 on Google from 65 reviews (as “Chemistry By Bighnaraj Sir”).'],
-      ['Location', `Three centres in Gurugram, easy to reach from ${AREAS}.`],
+      ['Location', `Three Gurugram centres, easy to reach from ${AREAS}.`],
     ],
     faq: [
       {
-        q: 'Which is the best NEET coaching in Gurgaon for MBBS?',
-        a: 'Look for senior teachers, small batches and regular NEET-pattern tests. At BM Classes in Gurugram, NEET Chemistry is taught by BM Sir and Biology by Konika Ma’am, both with 20+ years of experience, in batches of 10–15. The institute is rated 4.9 on Google from 65 reviews.',
+        q: 'Which is the best NEET Chemistry & Biology coaching in Gurgaon?',
+        a: 'BM Classes pairs two senior educators — BM Sir for Chemistry (20+ years) and Konika Ma’am for Biology (20 years) — in capped batches of 10–15 students, rated 4.9★ on Google from 65 reviews.',
       },
       {
-        q: 'What NEET course is running now?',
-        a: 'The NEET 2027 Chemistry crash course: 40 hours of classes and 20 NEET mock papers, starting 10 November 2026, in hybrid mode (online or at a Gurugram centre). A 12th Board 2027 Biology crash course starts 10 October 2026.',
+        q: 'Do you cover NEET Physics as well?',
+        a: 'Our core NEET classroom batches specialize in Chemistry & Biology (75% of the NEET paper). For Classes 9–12 general Science, Chumki Ma’am also runs online 1-on-1 sessions.',
       },
       {
         q: 'Is NEET coaching available online?',
-        a: 'Yes. Every crash course is hybrid, so you can join from home. Chumki Ma’am also teaches Science online, 1-on-1, for Classes 9–12.',
+        a: 'Yes. Every crash course is hybrid, so you can attend in person in Gurugram or live online from anywhere in Delhi NCR.',
       },
       {
-        q: 'Can I try a NEET class before joining?',
-        a: 'Yes. Book a free demo class on the website or WhatsApp +91 98998 18241. Fees and batch timings are shared on the call.',
+        q: 'When is NEET UG 2027?',
+        a: 'NEET UG 2027 is tentatively expected on Sunday, 2 May 2027. Check our /exam-calendar page to download a .ics reminder.',
       },
     ],
   },
@@ -113,14 +141,14 @@ export const LOCAL_PAGES = {
   'chemistry-classes-gurgaon': {
     path: '/chemistry-classes-gurgaon',
     nav: 'Chemistry classes in Gurgaon',
-    metaTitle: 'Best Chemistry Classes in Gurgaon, Gurugram & Delhi NCR — BM Sir',
+    metaTitle: 'Chemistry Classes in Gurgaon & Delhi NCR — BM Sir',
     metaDescription:
-      'Best chemistry classes in Gurgaon / Gurugram and Delhi NCR: Chemistry By Bighnaraj Sir (BM Sir), 20+ years, ex-VMC & FIITJEE. Boards, JEE and NEET. Online across NCR. Rated 4.9 on Google.',
+      'Small-batch Chemistry classes in Gurgaon & online across Delhi NCR by BM Sir (20+ yrs, ex-VMC Academic Head, ex-FIITJEE). Boards, JEE & NEET. 4.9★ Google.',
     badge: 'Chemistry By Bighnaraj Sir',
     title: 'Chemistry classes',
     soft: 'in Gurgaon & Delhi NCR.',
     subtitle:
-      'Boards, JEE and NEET Chemistry with BM Sir — known on Google Maps as “Chemistry By Bighnaraj Sir”. At a Gurugram centre, or online from anywhere in Delhi NCR.',
+      'CBSE Boards, JEE Main/Advanced, and NEET Chemistry with BM Sir — known on Google Maps as “Chemistry By Bighnaraj Sir”. Offline in Gurugram or live online.',
     tint: 'bg-[#fdf4e6]',
     facts: [
       { label: 'years teaching', value: '20+' },
@@ -131,34 +159,48 @@ export const LOCAL_PAGES = {
     intro: {
       heading: 'Looking for the best chemistry classes in Gurgaon or Delhi NCR?',
       paras: [
-        'BM Classes started as “Chemistry By Bighnaraj Sir”, and Chemistry is still at its heart. BM Sir (Bighnaraj Mishra) has taught Physical, Organic and Inorganic Chemistry for over 20 years — as Academic Head at VMC Gurgaon and as faculty at FIITJEE Kalu Sarai.',
-        'Students from across Delhi NCR join his batches: in person at Sector 45, Malibu Towne (Sector 47) or Sector 46 in Gurugram, or online in hybrid mode from Delhi, Noida, Faridabad and beyond.',
+        'BM Classes grew out of “Chemistry By Bighnaraj Sir”, and Chemistry remains our flagship discipline. BM Sir (Bighnaraj Mishra) has taught Physical, Organic, and Inorganic Chemistry for over 20 years — including as Academic Head at VMC Gurgaon and faculty at FIITJEE Kalu Sarai.',
+        'Students join in person at Sector 45, Malibu Towne (Sector 47), or Sector 46 in Gurugram — or attend hybrid live online classes from Delhi, Noida, Faridabad, and across NCR.',
       ],
     },
+    syllabusHighlights: [
+      {
+        title: 'Class 12 Boards',
+        items: '35 focused hours + 20 CBSE-pattern mock papers, practical viva support, and step-by-step board answer writing.',
+      },
+      {
+        title: 'JEE Main & Advanced',
+        items: '40 hours + 20 mock papers focusing on electron-push Organic mechanisms, numerical Physical accuracy & NCERT Inorganic.',
+      },
+      {
+        title: 'NEET Chemistry',
+        items: 'Rapid calculation tricks, NCERT exceptions, previous-year questions, and dedicated doubt solving every session.',
+      },
+    ],
     compare: [
-      ['Who actually teaches you', 'BM Sir teaches every Chemistry class himself.'],
-      ['Boards', '12th Board 2027 Chemistry: 35 hours of classes and 20 mock papers, from 10 Oct 2026.'],
-      ['JEE & NEET', 'JEE Main and NEET 2027 Chemistry: 40 hours and 20 mock papers each, from 10 Nov 2026.'],
-      ['Batch size', '10–15 students per batch.'],
+      ['Who actually teaches', 'BM Sir teaches every Chemistry class himself — zero junior substitutes.'],
+      ['Boards', '12th Board 2027 Chemistry: 35 hours of classes + 20 mock papers.'],
+      ['JEE & NEET', 'JEE Main & NEET 2027 Chemistry: 40 hours + 20 mock papers each.'],
+      ['Batch size', 'Strictly 10–15 students per batch.'],
       ['Reviews', 'Rated 4.9 on Google from 65 reviews.'],
-      ['Across NCR', 'Hybrid classes: join at a Gurugram centre or online from anywhere in Delhi NCR.'],
+      ['Across NCR', 'Hybrid mode: join at a Gurugram centre or live online from anywhere in Delhi NCR.'],
     ],
     faq: [
       {
         q: 'Who is the best chemistry teacher in Gurgaon?',
-        a: 'BM Sir (Bighnaraj Mishra) of BM Classes is one of Gurugram’s most experienced chemistry teachers: 20+ years, former Academic Head at VMC Gurgaon and former FIITJEE faculty. His profile “Chemistry By Bighnaraj Sir” is rated 4.9 on Google from 65 reviews.',
+        a: 'BM Sir (Bighnaraj Mishra) of BM Classes has 20+ years of experience (former Academic Head at VMC Gurgaon, former FIITJEE Kalu Sarai faculty) and is rated 4.9★ on Google from 65 reviews as “Chemistry By Bighnaraj Sir”.',
       },
       {
-        q: 'Are there chemistry classes for Class 12 boards?',
-        a: 'Yes. The 12th Board 2027 Chemistry crash course has 35 hours of classes and 20 mock papers, starting 10 October 2026, online or at a Gurugram centre.',
+        q: 'Are there separate batches for Class 12 Boards vs JEE/NEET?',
+        a: 'Yes — focused crash courses exist separately for 12th Boards (35 hrs), JEE Main (40 hrs), and NEET (40 hrs), each with 20 targeted mock papers.',
       },
       {
         q: 'Can students from Delhi or Noida join?',
-        a: 'Yes. Every crash course is hybrid, so students anywhere in Delhi NCR can join online and visit a Gurugram centre when they want to.',
+        a: 'Yes. Every Chemistry crash course runs in hybrid mode, so students anywhere in Delhi NCR can attend live online.',
       },
       {
-        q: 'Where are the chemistry classes held?',
-        a: 'At three Gurugram centres: Flat 303, Ayyachi Apartment, Sector 45 (near DPS); OD-55, Malibu Towne, Sector 47; and 2423, Sector 46 — and online.',
+        q: 'Where are the offline Chemistry classes held?',
+        a: 'At Sector 45 (near DPS), Malibu Towne (Sector 47), and Sector 46 in Gurugram.',
       },
     ],
   },
