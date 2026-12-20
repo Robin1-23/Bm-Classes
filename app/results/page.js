@@ -8,7 +8,7 @@ import FacultySection from '@/components/FacultySection';
 import { useModal } from '@/context/ModalContext';
 
 export default function ResultsPage() {
-  const { openRegister, openVideo } = useModal();
+  const { openRegister } = useModal();
 
   return (
     <>
@@ -24,12 +24,8 @@ export default function ResultsPage() {
         wide={{"label":"JEE Main","value":"99.48 percentile, Aaryan Jain"}}
       />
       <ResultsBoard />
-      <ResultsSection 
-        onOpenVideo={openVideo}
-      />
-      <FacultySection 
-        onOpenRegister={openRegister}
-      />
+      <ResultsSection />
+      <FacultySection onOpenRegister={openRegister} />
     </>
   );
 }

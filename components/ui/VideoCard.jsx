@@ -1,18 +1,26 @@
 'use client';
 
 import React from 'react';
-import { Play } from 'lucide-react';
+import { Play, Film } from 'lucide-react';
 import LazyVideo from '@/components/ui/LazyVideo';
 
 // Framed video preview card shared by the student-review and teacher-reel carousels.
-export default function VideoCard({ src, duration, title, subtitle, onClick }) {
+export default function VideoCard({ src, poster, duration, title, subtitle, onClick }) {
   return (
     <button
       onClick={onClick}
       className="group snap-start shrink-0 w-[270px] sm:w-[300px] text-left rounded-[28px] bg-white p-2 border border-slate-200/70 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_28px_50px_-28px_rgba(15,23,42,0.4)] cursor-pointer"
     >
-      <div className="relative aspect-[4/5] rounded-[22px] overflow-hidden bg-slate-900">
-        <LazyVideo src={src} className="absolute inset-0 w-full h-full object-cover" />
+      <div className="relative aspect-[4/5] rounded-[22px] overflow-hidden bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900">
+        {/* Styled fallback preview shown until a video frame decodes */}
+        <div aria-hidden="true" className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center text-white/75">
+          <span className="w-12 h-12 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center mb-3">
+            <Film className="w-5 h-5 text-indigo-300" />
+          </span>
+          <span className="font-heading font-bold text-sm leading-snug line-clamp-2">{title}</span>
+          {subtitle && <span className="text-xs text-white/50 mt-1 line-clamp-1">{subtitle}</span>}
+        </div>
+        <LazyVideo src={src} poster={poster} className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/45 to-transparent pointer-events-none" />
 
         {duration && (

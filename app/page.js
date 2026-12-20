@@ -16,12 +16,12 @@ import { useModal } from '@/context/ModalContext';
 
 // Order: promise → proof → people → programs → reasons → price → process → visit
 export default function Home() {
-  const { openRegister, openVideo } = useModal();
+  const { openRegister } = useModal();
 
   return (
     <>
       <HeroSection onOpenRegister={openRegister} />
-      <ResultsSection onOpenVideo={openVideo} />
+      <ResultsSection />
       <ReelShowcaseSection />
       <FacultyIntroVideoCard />
       <FacultySection onOpenRegister={openRegister} />
@@ -29,7 +29,7 @@ export default function Home() {
       <WhySection />
       <AdmissionJourneySection onOpenRegister={openRegister} />
       <DemoBookingSection />
-      <CenterLocationSection onOpenRegister={openRegister} />
+      <CenterLocationSection />
       <FaqSection />
     </>
   );

@@ -347,7 +347,7 @@ export default function ResultsSection() {
           <div className="text-center md:text-left max-w-2xl">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-50 border border-indigo-200/80 text-indigo-700 text-xs font-bold uppercase tracking-wider mb-3 shadow-xs">
               <Trophy className="w-4 h-4 text-indigo-600" />
-              <span>STUDENT RANKER REELS (6 REELS)</span>
+              <span>STUDENT RANKER REELS ({REVIEWS_VIDEO_DATA.length} REELS)</span>
             </div>
 
             <h3 className="font-heading font-extrabold tracking-[-0.03em] text-3xl sm:text-4xl lg:text-5xl text-slate-950 leading-tight">

@@ -73,8 +73,7 @@ export default function HeroSection({ onOpenRegister }) {
 
           {/* Massive Display FoldText Heading from React Bits */}
           <ScrollReveal delay={200} direction="up">
-            <div className="mb-6 font-heading leading-[1.02] tracking-[-0.035em]">
-              <h1 className="sr-only">IIT JEE &amp; NEET coaching in Gurugram: small batches, exceptional ranks.</h1>
+            <h1 className="mb-6 font-heading leading-[1.02] tracking-[-0.035em]">
               <FoldText
                 text={"Small batches.\nExceptional ranks."}
                 splitBy="word"
@@ -89,7 +88,7 @@ export default function HeroSection({ onOpenRegister }) {
                 fontWeight={800}
                 color="#0b1020"
               />
-            </div>
+            </h1>
           </ScrollReveal>
 
           {/* Subheading Copy (Short & Punchy) */}

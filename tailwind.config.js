@@ -29,7 +29,6 @@ module.exports = {
         heading: ['var(--font-outfit)', 'Outfit', 'var(--font-geist)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         body: ['var(--font-geist)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         sans: ['var(--font-geist)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
       },
       boxShadow: {
         'glow-purple': '0 0 50px rgba(99, 102, 241, 0.25)',

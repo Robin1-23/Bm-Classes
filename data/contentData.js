@@ -1,4 +1,6 @@
 
+import { CENTRES } from '@/data/siteContent';
+
 export const CENTER_INFO = {
   name: 'BM CLASSES',
   tagline: 'Learn Today, Lead Tomorrow',
@@ -12,9 +14,9 @@ export const CENTER_INFO = {
   ],
   whatsappRegistration: '+91 98998 18241',
   whatsappUrl: 'https://wa.me/919899818241?text=Hi%20BM%20CLASSES%2C%20I%20would%20like%20to%20know%20more%20about%20your%20coaching%20programs.',
-  email: 'info@bmclasses.in',
-  instagram: '@chemistrybybighnarajsir',
-  instagramUrl: 'https://instagram.com/chemistrybybighnarajsir',
+  email: 'info@bm-classes.com',
+  instagram: '@bm__classes',
+  instagramUrl: 'https://www.instagram.com/bm__classes',
   hours: 'Mon - Sun: 8:00 AM - 8:00 PM',
   rating: '4.9/5',
   reviewsCount: '65 Google reviews',
@@ -25,15 +27,13 @@ export const CENTER_INFO = {
   googleWriteReviewUrl: 'https://maps.google.com/?cid=5853186131892736630',
   googleMapsUrl: 'https://maps.google.com/?cid=5853186131892736630',
   
-  centres: [
-    {
-      id: 'center1',
-      name: 'Chemistry By Bighnaraj Sir',
-      address: 'Flat no 303, Ayyachi Apartment, Block C, Sector 45, near DPS, Gurugram',
-      tag: 'Main Academic Center',
-      landmark: 'Near Delhi Public School, Sector 45, Gurugram',
-    },
-  ],
+  centres: CENTRES.map((c) => ({
+    id: c.id,
+    name: c.name === 'Sector 45' ? 'Chemistry By Bighnaraj Sir' : `BM Classes, ${c.name}`,
+    address: c.address,
+    tag: c.label,
+    landmark: c.short,
+  })),
 };
 
 export const MENTORS_DATA = [

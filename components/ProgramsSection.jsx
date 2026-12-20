@@ -73,20 +73,25 @@ function CourseCard({ course, onApply, onPoster }) {
   );
 }
 
-// Fills the last grid slot: an invitation for families who aren't sure yet
+// Fills the bottom row cleanly on tablet (2 cols) and desktop (3 cols): invitation for families who aren't sure yet
 function DemoCard() {
   return (
-    <article className="h-full min-h-[330px] flex flex-col rounded-[28px] bg-[#0b1020] p-8 text-white">
-      <CalendarCheck className="w-8 h-8 text-amber-300" />
-      <h3 className="font-heading font-semibold text-[28px] leading-[1.12] tracking-[-0.025em] mt-5">
-        Not sure which course?
-        <span className="block text-slate-400">Try a class first.</span>
-      </h3>
-      <a href="/#book-demo" className="mt-auto pt-8 inline-flex items-center gap-3 text-sm font-semibold uppercase tracking-wide">
-        <span className="w-10 h-10 rounded-full bg-white text-slate-950 flex items-center justify-center">
-          <ArrowUpRight className="w-4 h-4" />
+    <article className="h-full min-h-[200px] flex flex-col md:flex-row md:items-center md:justify-between gap-6 rounded-[28px] bg-[#0b1020] p-8 sm:p-10 text-white">
+      <div className="flex flex-col sm:flex-row sm:items-center gap-5">
+        <span className="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center shrink-0">
+          <CalendarCheck className="w-7 h-7 text-amber-300" />
         </span>
-        Book a free demo
+        <div>
+          <h3 className="font-heading font-semibold text-[28px] leading-[1.12] tracking-[-0.025em]">
+            Not sure which course?
+            <span className="block sm:inline text-slate-400"> Try a class first.</span>
+          </h3>
+          <p className="text-sm text-slate-300 mt-1.5">Sit in on a real lecture with the HODs before you decide.</p>
+        </div>
+      </div>
+      <a href="/#book-demo" className="shrink-0 w-fit inline-flex items-center gap-3 h-12 px-5 rounded-full bg-white text-slate-950 hover:bg-amber-300 text-sm font-semibold uppercase tracking-wide transition-colors">
+        <span>Book a free demo</span>
+        <ArrowUpRight className="w-4 h-4" />
       </a>
     </article>
   );
@@ -164,7 +169,7 @@ export default function ProgramsSection({ onOpenRegister }) {
             </ScrollReveal>
           ))}
           {activeTab === 'all' && (
-            <ScrollReveal delay={350} direction="up">
+            <ScrollReveal delay={350} direction="up" className="md:col-span-2 lg:col-span-3">
               <DemoCard />
             </ScrollReveal>
           )}

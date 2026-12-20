@@ -8,12 +8,15 @@ const unauthorized = () =>
   NextResponse.json({ success: false, message: 'Unauthorized.' }, { status: 401 });
 
 // Cloud Persistence Store (REST API Endpoint for cross-device persistence across mobile & desktop)
+// NOTE: Consider migrating to an authenticated database (e.g. Supabase / Vercel Postgres) for student PII.
 const CLOUD_STORE_URL = 'https://api.restful-api.dev/objects/ff8081819f7e10ae019fefb84e3622d8';
 
 // Local disk path (supporting serverless /tmp fallback if read-only)
 const dataDirPath = path.join(process.cwd(), 'data');
 const localFilePath = path.join(dataDirPath, 'registrations.json');
 const tmpFilePath = path.join('/tmp', 'registrations.json');
+
+const clamp = (value, max) => String(value ?? '').trim().slice(0, max);
 
 function getWritablePath() {
   try {
@@ -58,12 +61,14 @@ function writeLocalRegistrations(data) {
   }
 }
 
-// Helper to fetch registrations from Cloud Store
+// Helper to fetch registrations from Cloud Store. Returns null if unreachable so callers
+// can distinguish an empty cloud store from a network failure.
 async function fetchCloudRegistrations() {
   try {
     const res = await fetch(CLOUD_STORE_URL, {
       cache: 'no-store',
       headers: { 'Cache-Control': 'no-cache' },
+      signal: AbortSignal.timeout(8000),
     });
     if (res.ok) {
       const json = await res.json();
@@ -74,7 +79,7 @@ async function fetchCloudRegistrations() {
   } catch (err) {
     console.error('Error fetching cloud registrations:', err);
   }
-  return [];
+  return null;
 }
 
 // Helper to save registrations to Cloud Store
@@ -86,6 +91,7 @@ async function pushCloudRegistrations(data) {
         'Content-Type': 'application/json',
         'Cache-Control': 'no-cache',
       },
+      signal: AbortSignal.timeout(8000),
       body: JSON.stringify({
         name: 'bmclasses_apps',
         data: data,
@@ -96,43 +102,34 @@ async function pushCloudRegistrations(data) {
   }
 }
 
-// Unified helper to read and merge registrations from Cloud Store + Local file
+// Unified helper to read registrations: treat Cloud Store as authoritative when reachable
+// (so deleted leads are not resurrected from stale serverless /tmp files), and fall back to local only when offline.
 async function getMergedRegistrations() {
-  const localList = readLocalRegistrations();
   const cloudList = await fetchCloudRegistrations();
+  if (cloudList !== null) {
+    cloudList.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+    writeLocalRegistrations(cloudList);
+    return cloudList;
+  }
 
-  const combined = [...cloudList];
-  localList.forEach((localItem) => {
-    if (
-      !combined.some(
-        (c) =>
-          c.id === localItem.id ||
-          (c.phoneNumber === localItem.phoneNumber && c.studentName === localItem.studentName)
-      )
-    ) {
-      combined.push(localItem);
-    }
-  });
-
-  // Sort by timestamp descending
-  combined.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-
-  // Sync merged back to local
-  writeLocalRegistrations(combined);
-
-  return combined;
+  const localList = readLocalRegistrations();
+  localList.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+  return localList;
 }
 
 // GET: Fetch all application submissions (for Admin Panel & Mobile/Desktop Sync)
 export async function GET(req) {
   if (!isAuthorized(req)) return unauthorized();
   const registrations = await getMergedRegistrations();
-  return NextResponse.json({
-    success: true,
-    count: registrations.length,
-    applications: registrations,
-    syncedAt: new Date().toISOString(),
-  });
+  return NextResponse.json(
+    {
+      success: true,
+      count: registrations.length,
+      applications: registrations,
+      syncedAt: new Date().toISOString(),
+    },
+    { headers: { 'Cache-Control': 'no-store' } }
+  );
 }
 
 // POST: Save a new student application (from website forms or admin desk)
@@ -154,7 +151,7 @@ export async function POST(req) {
       return NextResponse.json({ success: false, message: 'Please provide a valid 10-digit Indian mobile number.' }, { status: 400 });
     }
 
-    const cleanEmail = String(email || '').trim();
+    const cleanEmail = clamp(email, 180);
     const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
     if (cleanEmail && !emailRegex.test(cleanEmail)) {
       return NextResponse.json({ success: false, message: 'Please provide a valid email address.' }, { status: 400 });
@@ -163,24 +160,29 @@ export async function POST(req) {
     const now = Date.now();
     const newApplication = {
       id: `APP-${now}`,
-      studentName: studentName.trim(),
+      studentName: clamp(studentName, 120),
       phoneNumber: cleanPhone,
       email: cleanEmail,
-      selectedProgram: selectedProgram || 'General Inquiry',
-      marksPercentage: marksPercentage || null,
-      lockPassId: lockPassId || null,
-      source: source || 'Website Registration Modal',
-      status: status || 'New Lead',
-      notes: notes || '',
+      selectedProgram: clamp(selectedProgram, 160) || 'General Inquiry',
+      marksPercentage: marksPercentage ? clamp(marksPercentage, 40) : null,
+      lockPassId: lockPassId ? clamp(lockPassId, 60) : null,
+      source: clamp(source, 100) || 'Website Registration Modal',
+      status: clamp(status, 40) || 'New Lead',
+      notes: clamp(notes, 2000),
       submittedAt: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
       timestamp: now,
     };
 
     const registrations = await getMergedRegistrations();
-    
-    // Check if duplicate submission within 1 minute
+
+    // Enforce a 1-minute idempotent retry window so double-taps deduplicate
+    // without allowing unauthenticated overwrites of older leads
+    const DUPLICATE_WINDOW_MS = 60 * 1000;
     const duplicate = registrations.find(
-      (r) => r.phoneNumber === cleanPhone && r.studentName === newApplication.studentName
+      (r) =>
+        r.phoneNumber === cleanPhone &&
+        r.studentName === newApplication.studentName &&
+        now - (r.timestamp || 0) < DUPLICATE_WINDOW_MS
     );
 
     // Alert the team first: it also keeps a copy of the lead outside the store
@@ -223,7 +225,7 @@ export async function PATCH(req) {
       return NextResponse.json({ success: false, message: 'Application ID is required.' }, { status: 400 });
     }
 
-    let registrations = await getMergedRegistrations();
+    const registrations = await getMergedRegistrations();
     const index = registrations.findIndex((app) => app.id === id);
 
     if (index === -1) {
@@ -232,13 +234,13 @@ export async function PATCH(req) {
 
     registrations[index] = {
       ...registrations[index],
-      ...(status !== undefined && { status }),
-      ...(notes !== undefined && { notes }),
-      ...(studentName && { studentName: String(studentName).trim() }),
-      ...(phoneNumber && { phoneNumber: String(phoneNumber).replace(/\D/g, '') }),
-      ...(email && { email: String(email).trim() }),
-      ...(selectedProgram && { selectedProgram }),
-      ...(marksPercentage !== undefined && { marksPercentage }),
+      ...(status !== undefined && { status: clamp(status, 40) }),
+      ...(notes !== undefined && { notes: clamp(notes, 2000) }),
+      ...(studentName && { studentName: clamp(studentName, 120) }),
+      ...(phoneNumber && { phoneNumber: String(phoneNumber).replace(/\D/g, '').slice(0, 10) }),
+      ...(email !== undefined && { email: clamp(email, 180) }),
+      ...(selectedProgram && { selectedProgram: clamp(selectedProgram, 160) }),
+      ...(marksPercentage !== undefined && { marksPercentage: marksPercentage ? clamp(marksPercentage, 40) : null }),
       updatedAt: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
     };
 
@@ -269,7 +271,7 @@ export async function DELETE(req) {
 
     let registrations = await getMergedRegistrations();
     registrations = registrations.filter((app) => app.id !== id);
-    
+
     writeLocalRegistrations(registrations);
     await pushCloudRegistrations(registrations);
 
